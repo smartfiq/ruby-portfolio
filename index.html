@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Ruby Pathak | Artisan Atelier &amp; Creative Nail Specialist</title>
+  
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Montserrat:wght@300;400;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Configuration -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "off-white": "#FAFAFA",
+            "surface-container-low": "#f9f1fc",
+            "tertiary-fixed-dim": "#ffb784",
+            "outline": "#7b7483",
+            "on-primary-container": "#b994ff",
+            "on-surface": "#1d1a22",
+            "surface-container-highest": "#e7e0eb",
+            "primary-container": "#4c1d95",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#ede6f0",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-tertiary-container": "#e19760",
+            "on-secondary-fixed-variant": "#4a4456",
+            "surface-container-lowest": "#ffffff",
+            "on-background": "#1d1a22",
+            "on-primary-fixed-variant": "#572ba0",
+            "on-surface-variant": "#4a4452",
+            "background": "#fef7ff",
+            "secondary-fixed": "#e9def5",
+            "on-secondary-fixed": "#1e1929",
+            "surface-dim": "#dfd8e2",
+            "primary": "#340075",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#322f37",
+            "surface-variant": "#e7e0eb",
+            "secondary-container": "#e9def5",
+            "on-error": "#ffffff",
+            "tertiary": "#411d00",
+            "surface-container": "#f3ebf6",
+            "on-secondary-container": "#696174",
+            "tertiary-fixed": "#ffdcc5",
+            "champagne-gold": "#E2C48E",
+            "lavender-grey": "#F1F0F5",
+            "inverse-primary": "#d3bbff",
+            "surface-glass": "rgba(255, 255, 255, 0.75)",
+            "surface-tint": "#6f46b9",
+            "on-error-container": "#93000a",
+            "surface": "#fef7ff",
+            "primary-fixed-dim": "#d3bbff",
+            "surface-bright": "#fef7ff",
+            "outline-variant": "#ccc3d4",
+            "rose-gold": "#E7A89A",
+            "on-secondary": "#ffffff",
+            "inverse-on-surface": "#f6eef9",
+            "secondary": "#635b6e",
+            "tertiary-container": "#622f00",
+            "on-tertiary-fixed": "#301400",
+            "on-primary-fixed": "#260059",
+            "secondary-fixed-dim": "#cdc2d9",
+            "on-tertiary-fixed-variant": "#6e3908",
+            "primary-fixed": "#ebdcff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-mobile": "20px",
+            "section-padding": "120px",
+            "gutter": "24px",
+            "container-max": "1280px"
+          },
+          "fontFamily": {
+            "label-caps": ["Montserrat", "sans-serif"],
+            "body-md": ["Montserrat", "sans-serif"],
+            "body-lg": ["Montserrat", "sans-serif"],
+            "display-xl": ["Playfair Display", "serif"],
+            "display-xl-mobile": ["Playfair Display", "serif"],
+            "headline-md": ["Playfair Display", "serif"],
+            "headline-lg": ["Playfair Display", "serif"]
+          },
+          "fontSize": {
+            "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.03em", "fontWeight": "300" }],
+            "display-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-xl-mobile": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 196, 142, 0.3);
+    }
+    .premium-frame {
+      position: relative;
+    }
+    .premium-frame::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: -12px;
+      bottom: -12px;
+      border: 1.5px solid #E2C48E;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .hover-zoom img {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+    }
+    .hover-zoom:hover img {
+      transform: scale(1.06);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    /* Glass Shine Sweep Animation */
+    .glass-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-sheen::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      pointer-events: none;
+      transition: none;
+    }
+    .glass-sheen:hover::after {
+      left: 140%;
+      transition: left 0.85s ease-in-out;
+    }
+    /* Extreme High-Shine Shimmer Sweep Animation */
+    .ultra-shine-frame {
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(52, 0, 117, 0.2), 0 0 30px rgba(226, 196, 142, 0.5);
+    }
+    .ultra-shine-frame::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -100%;
+      width: 80%;
+      height: 200%;
+      background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.4) 30%,
+        rgba(255, 255, 255, 0.95) 50%,
+        rgba(226, 196, 142, 0.85) 55%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      z-index: 10;
+      pointer-events: none;
+      animation: continuousShine 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes continuousShine {
+      0% { left: -100%; }
+      40% { left: 160%; }
+      100% { left: 160%; }
+    }
+    .shine-pulse-border {
+      animation: borderGlow 2.5s infinite alternate ease-in-out;
+    }
+    @keyframes borderGlow {
+      0% { box-shadow: 0 0 12px rgba(226, 196, 142, 0.4); }
+      100% { box-shadow: 0 0 35px rgba(226, 196, 142, 0.95), 0 0 20px rgba(255, 255, 255, 0.9); }
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md selection:bg-rose-gold selection:text-white">
+
+  <!-- TopNavBar -->
+  <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-surface-glass border-b border-champagne-gold/20 shadow-sm transition-all duration-300" id="site-nav">
+    <div class="flex justify-between items-center px-margin-mobile md:px-section-padding py-2 md:py-2.5 max-w-container-max mx-auto">
+      <a href="#hero" class="font-headline-md text-lg md:text-xl tracking-widest text-on-surface font-bold uppercase transition-opacity hover:opacity-90 leading-none">
+        ARTISAN ATELIER
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 lg:gap-10">
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#portfolio">Portfolio</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#skills">Skills</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#certifications">Certifications</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#contact">Inquiry</a>
+        <a href="tel:8130611239" class="bg-primary text-on-primary px-5 py-2 rounded-lg font-label-caps text-xs hover:scale-105 transition-all shadow-[0_4px_20px_rgba(52,0,117,0.15)] flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">call</span>
+          <span>8130611239</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="md:hidden text-primary flex items-center justify-center p-1" id="mobile-menu-btn" aria-label="Toggle Navigation">
+        <span class="material-symbols-outlined text-2xl">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div class="hidden md:hidden px-margin-mobile pb-6 pt-2 bg-surface-glass border-b border-champagne-gold/20" id="mobile-dropdown">
+      <div class="flex flex-col gap-4">
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="#portfolio">Portfolio</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="#about">About</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="#skills">Skills</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="#certifications">Certifications</a>
+        <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary" href="#contact">Inquiry</a>
+        <a href="tel:8130611239" class="bg-primary text-on-primary text-center py-2.5 rounded-lg font-label-caps text-label-caps">Call 8130611239</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-16">
+    
+    <!-- Hero Section (ruby.jpeg in Hero with Glass Shine & Contact Info) -->
+    <section class="min-h-screen flex items-center px-margin-mobile md:px-section-padding py-section-padding max-w-container-max mx-auto" id="hero">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center w-full">
+        
+        <div class="md:col-span-7" data-aos="fade-up">
+          <span class="font-label-caps text-label-caps text-champagne-gold mb-4 block">BESPOKE NAIL ARTISTRY • FARIDABAD</span>
+          
+          <h1 class="font-display-xl text-display-xl-mobile md:text-display-xl text-on-surface mb-6">
+            Ruby Pathak
+          </h1>
+
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-6">
+            Defining the next era of luxury nail care. A fusion of architectural precision and high-shine editorial aesthetics for the discerning creative.
+          </p>
+
+          <!-- Contact Details Pills (Phone & Email) -->
+          <div class="flex flex-wrap items-center gap-4 mb-8">
+            <a href="tel:8130611239" class="inline-flex items-center gap-2 bg-surface-container-low border border-champagne-gold/40 px-4 py-2 rounded-full font-label-caps text-xs text-primary font-bold hover:bg-champagne-gold/10 transition-all">
+              <span class="material-symbols-outlined text-sm">call</span>
+              <span>Phone: +91 8130611239</span>
+            </a>
+
+            <a href="mailto:rubypathak704@gmail.com" class="inline-flex items-center gap-2 bg-surface-container-low border border-champagne-gold/40 px-4 py-2 rounded-full font-label-caps text-xs text-primary font-bold hover:bg-champagne-gold/10 transition-all">
+              <span class="material-symbols-outlined text-sm">mail</span>
+              <span>Email: rubypathak704@gmail.com</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-6">
+            <a href="tel:8130611239" class="bg-primary text-on-primary px-10 py-4 rounded-lg font-label-caps text-label-caps hover:scale-102 transition-all text-center flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined">call</span>
+              <span>Hire Ruby (8130611239)</span>
+            </a>
+            <a href="https://wa.me/918130611239?text=Hi%20Ruby,%20I%20want%20to%20discuss%20a%20Nail%20Artist%20opportunity!" target="_blank" rel="noopener noreferrer" class="border-[1.5px] border-champagne-gold text-primary px-10 py-4 rounded-lg font-label-caps text-label-caps hover:bg-champagne-gold/5 transition-all text-center flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.099 4.019 4.048-1.061z"/></svg>
+              <span>WhatsApp Offer</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ruby.jpeg in Hero Frame with Extreme Glass Shine Sweep -->
+        <div class="md:col-span-5 relative mt-12 md:mt-0">
+          <div class="premium-frame ultra-shine-frame rounded-md shine-pulse-border">
+            <img class="w-full aspect-[4/5] object-cover rounded-sm shadow-2xl filter brightness-[1.08] contrast-[1.06] saturate-[1.06]" src="./ruby.jpeg" alt="Ruby Pathak - Creative Nail Artist"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-white/40 pointer-events-none z-10"></div>
+            <!-- Diamond Sparkle Badges -->
+            <div class="absolute top-4 right-4 z-20 text-champagne-gold text-2xl animate-pulse drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]">✨</div>
+            <div class="absolute bottom-4 left-4 z-20 text-white text-xl animate-bounce drop-shadow-[0_2px_10px_rgba(226,196,142,0.9)]">✨</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- About Section ("philospy wale me pic change nhi krni") -->
+    <section class="bg-surface-container-lowest py-section-padding px-margin-mobile md:px-section-padding" id="about">
+      <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+        <div class="order-2 md:order-1">
+          <!-- ORIGINAL MACRO NAIL TOOLS BACKGROUND IMAGE UNCHANGED -->
+          <div class="w-full aspect-square bg-cover bg-center rounded-lg shadow-sm" data-alt="Professional nail tools laid out on a white marble surface." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhHaerIpOH8LS6G0tGZ4Szoe_jkcHAw-0S0kjrsGVpjqjbrwSQOUsIbAMR3GjvEUFIw4R-88rtA4xDloMyuRAqmsURyngBU320X-PN6oy26yEJEetGd7ubqNYOAMh26QcZC9G_yZmbwdhSJkUtHVDeZPU9VpWp2ZDUYByJZosFrcgdOUE5qm6tcaVwdSIKTVl5iIJ1wHzbtdyBJSi4DXDQ96QbpsjX8tntKP5UikMBT0ULfNVOAGj6')"></div>
+        </div>
+        <div class="order-1 md:order-2">
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mb-8">The Philosophy</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Ruby Pathak is a visionary in the realm of artisanal beauty based in Faridabad. With a background influenced by modern architecture and minimalist design, she approaches nail care as a sculptural medium rather than just a cosmetic service.
+          </p>
+          <p class="font-body-md text-body-md text-on-surface-variant mb-10">
+            Every appointment at Artisan Atelier is a curated experience designed to celebrate the individual. By prioritizing health, precision, and longevity, Ruby delivers quiet luxury aesthetics.
+          </p>
+          <div class="grid grid-cols-2 gap-8">
+            <div>
+              <span class="block font-headline-md text-headline-md text-primary mb-1">5 Months</span>
+              <span class="font-label-caps text-label-caps text-on-surface-variant">Salon Experience</span>
+            </div>
+            <div>
+              <span class="block font-headline-md text-headline-md text-primary mb-1">Faridabad</span>
+              <span class="font-label-caps text-label-caps text-on-surface-variant">Base Location</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Gallery ("The Atelier Gallery" — EXACT DESIGN PRESERVED WITH 7 REAL NAIL PHOTOS & HIGH SHINE) -->
+    <section class="py-section-padding px-margin-mobile md:px-section-padding max-w-container-max mx-auto" id="portfolio">
+      <div class="text-center mb-20">
+        <span class="font-label-caps text-label-caps text-champagne-gold mb-4 block">CURATED WORKS</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface">The Atelier Gallery</h2>
+      </div>
+
+      <!-- Preserved Atelier Gallery Grid Layout with High Gloss Sheen & 7 Real Nail Photos -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        
+        <!-- Gallery Item 1 -->
+        <div class="group relative overflow-hidden rounded-lg hover-zoom glass-sheen cursor-pointer" onclick="openLightbox('./nail pic/WhatsApp Image 2026-07-30 at 4.18.34 PM.jpeg', 'Soft Nude Ombré with Floral Art')">
+          <img class="w-full aspect-[3/4] object-cover filter brightness-[1.06] contrast-[1.05] saturate-[1.08]" src="./nail pic/WhatsApp Image 2026-07-30 at 4.18.34 PM.jpeg" alt="Soft Nude Ombré with Floral Art" loading="lazy"/>
+          <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+            <div class="text-white">
+              <p class="font-label-caps text-label-caps mb-2 text-champagne-gold">COLLECTION 01</p>
+              <h3 class="font-headline-md text-headline-md">Soft Nude Ombré Floral</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 2 (Staggered Column) -->
+        <div class="group relative overflow-hidden rounded-lg hover-zoom glass-sheen md:translate-y-12 cursor-pointer" onclick="openLightbox('./nail pic/WhatsApp Image 2026-07-30 at 4.18.35 PM.jpeg', 'Luxury Silver Chrome & Jewels')">
+          <img class="w-full aspect-[3/4] object-cover filter brightness-[1.06] contrast-[1.05] saturate-[1.08]" src="./nail pic/WhatsApp Image 2026-07-30 at 4.18.35 PM.jpeg" alt="Luxury Silver Chrome & Jewels" loading="lazy"/>
+          <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+            <div class="text-white">
+              <p class="font-label-caps text-label-caps mb-2 text-champagne-gold">COLLECTION 02</p>
+              <h3 class="font-headline-md text-headline-md">Silver Chrome Jewels</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 3 -->
+        <div class="group relative overflow-hidden rounded-lg hover-zoom glass-sheen cursor-pointer" onclick="openLightbox('./nail pic/WhatsApp Image 2026-07-30 at 4.19.24 PM.jpeg', 'Royal Crimson Glossy Gel Polish')">
+          <img class="w-full aspect-[3/4] object-cover filter brightness-[1.06] contrast-[1.05] saturate-[1.08]" src="./nail pic/WhatsApp Image 2026-07-30 at 4.19.24 PM.jpeg" alt="Royal Crimson Glossy Gel Polish" loading="lazy"/>
+          <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+            <div class="text-white">
+              <p class="font-label-caps text-label-caps mb-2 text-champagne-gold">COLLECTION 03</p>
+              <h3 class="font-headline-md text-headline-md">Royal Crimson Gel</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 4 -->
+        <div class="group relative overflow-hidden rounded-lg hover-zoom glass-sheen cursor-pointer mt-8 md:mt-16" onclick="openLightbox('./nail pic/WhatsApp Image 2026-07-30 at 4.19.24 PM (1).jpeg', 'Pastel Pink Polygel Extensions')">
+          <img class="w-full aspect-[3/4] object-cover filter brightness-[1.06] contrast-[1.05] saturate-[1.08]" src="./nail pic/WhatsApp Image 2026-07-30 at 4.19.24 PM (1).jpeg" alt="Pastel Pink Polygel Extensions" loading="lazy"/>
+          <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+            <div class="text-white">
+              <p class="font-label-caps text-label-caps mb-2 text-champagne-gold">COLLECTION 04</p>
+              <h3 class="font-headline-md text-headline-md">Pastel Sculpted Polygel</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 5 (Staggered Column) -->
+        <div class="group relative overflow-hidden rounded-lg hover-zoom glass-sheen md:translate-y-12 cursor-pointer mt-8 md:mt-16" onclick="openLightbox('./nail pic/WhatsApp Image 2026-07-30 at 4.19.25 PM.jpeg', '3D Sculpted Flower & Rhinestones')">
+          <img class="w-full aspect-[3/4] object-cover filter brightness-[1.06] contrast-[1.05] saturate-[1.08]" src="./nail pic/WhatsApp Image 2026-07-30 at 4.19.25 PM.jpeg" alt="3D Sculpted Flower & Rhinestones" loading="lazy"/>
+          <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+            <div class="text-white">
+              <p class="font-label-caps text-label-caps mb-2 text-champagne-gold">COLLECTION 05</p>
+              <h3 class="font-headline-md text-headline-md">3D Sculpted Jewels</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 6 -->
+        <div class="group relative overflow-hidden rounded-lg hover-zoom glass-sheen cursor-pointer mt-8 md:mt-16" onclick="openLightbox('./nail pic/WhatsApp Image 2026-07-30 at 4.19.25 PM (1).jpeg', 'French Tips Swirl Line Art')">
+          <img class="w-full aspect-[3/4] object-cover filter brightness-[1.06] contrast-[1.05] saturate-[1.08]" src="./nail pic/WhatsApp Image 2026-07-30 at 4.19.25 PM (1).jpeg" alt="French Tips Swirl Line Art" loading="lazy"/>
+          <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+            <div class="text-white">
+              <p class="font-label-caps text-label-caps mb-2 text-champagne-gold">COLLECTION 06</p>
+              <h3 class="font-headline-md text-headline-md">French Swirl Line Art</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Item 7 (Centered Full Width Card) -->
+        <div class="md:col-span-3 group relative overflow-hidden rounded-lg hover-zoom glass-sheen cursor-pointer mt-8 max-w-2xl mx-auto w-full" onclick="openLightbox('./nail pic/WhatsApp Image 2026-07-30 at 4.19.26 PM.jpeg', 'High-Shine Metallic Mirror Chrome')">
+          <img class="w-full aspect-[16/9] object-cover filter brightness-[1.06] contrast-[1.05] saturate-[1.08]" src="./nail pic/WhatsApp Image 2026-07-30 at 4.19.26 PM.jpeg" alt="High-Shine Metallic Mirror Chrome" loading="lazy"/>
+          <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-8">
+            <div class="text-white">
+              <p class="font-label-caps text-label-caps mb-2 text-champagne-gold">COLLECTION 07</p>
+              <h3 class="font-headline-md text-headline-md">High-Shine Mirror Chrome</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Professional Skills Section -->
+    <section class="bg-lavender-grey/30 py-section-padding px-margin-mobile md:px-section-padding mt-24" id="skills">
+      <div class="max-w-container-max mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+          <div>
+            <span class="font-label-caps text-label-caps text-champagne-gold mb-4 block uppercase tracking-widest">TECHNICAL EXPERTISE</span>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Professional Skills</h2>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+            Mastery in salon-grade nail techniques, extensions, precision refilling, custom art, and hygiene protocols.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+          <!-- Skill Card 1 -->
+          <div class="bg-white p-8 rounded-lg border-t-2 border-champagne-gold/60 hover:shadow-xl transition-all group">
+            <span class="material-symbols-outlined text-primary text-4xl mb-5 block">architecture</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-3">Nail Extensions</h3>
+            <p class="font-body-md text-sm text-on-surface-variant mb-6">Expert monomer acrylic tip application, polygel sculpting, forms, apex building &amp; architectural shaping.</p>
+            <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+              <span class="font-label-caps text-[11px] text-primary font-bold">ACRYLIC &amp; POLYGEL</span>
+              <span class="material-symbols-outlined text-champagne-gold group-hover:translate-x-2 transition-transform text-sm">arrow_forward</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 2 -->
+          <div class="bg-white p-8 rounded-lg border-t-2 border-champagne-gold/60 hover:shadow-xl transition-all group">
+            <span class="material-symbols-outlined text-primary text-4xl mb-5 block">brush</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-3">Gel Polish</h3>
+            <p class="font-body-md text-sm text-on-surface-variant mb-6">Flawless gel color overlay, long-lasting high-shine top coat, cuticle care &amp; base coat preparation.</p>
+            <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+              <span class="font-label-caps text-[11px] text-primary font-bold">HIGH-SHINE FINISH</span>
+              <span class="material-symbols-outlined text-champagne-gold group-hover:translate-x-2 transition-transform text-sm">arrow_forward</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 3 -->
+          <div class="bg-white p-8 rounded-lg border-t-2 border-champagne-gold/60 hover:shadow-xl transition-all group">
+            <span class="material-symbols-outlined text-primary text-4xl mb-5 block">build</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-3">Nail Refilling</h3>
+            <p class="font-body-md text-sm text-on-surface-variant mb-6">Precision refill for outgrown extensions, apex rebalancing, lifting prevention &amp; smooth blending.</p>
+            <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+              <span class="font-label-caps text-[11px] text-primary font-bold">APEX MAINTENANCE</span>
+              <span class="material-symbols-outlined text-champagne-gold group-hover:translate-x-2 transition-transform text-sm">arrow_forward</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 4 -->
+          <div class="bg-white p-8 rounded-lg border-t-2 border-champagne-gold/60 hover:shadow-xl transition-all group">
+            <span class="material-symbols-outlined text-primary text-4xl mb-5 block">sanitizer</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-3">Nail Removal</h3>
+            <p class="font-body-md text-sm text-on-surface-variant mb-6">Gentle, non-damaging soak-off and e-file removal techniques preserving natural nail strength.</p>
+            <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+              <span class="font-label-caps text-[11px] text-primary font-bold">SAFE CARE</span>
+              <span class="material-symbols-outlined text-champagne-gold group-hover:translate-x-2 transition-transform text-sm">arrow_forward</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 5 -->
+          <div class="bg-white p-8 rounded-lg border-t-2 border-champagne-gold/60 hover:shadow-xl transition-all group">
+            <span class="material-symbols-outlined text-primary text-4xl mb-5 block">draw</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-3">Nail Art Techniques</h3>
+            <p class="font-body-md text-sm text-on-surface-variant mb-6">Hand-sculpted 3D flower art, metallic chrome mirror sheen, cat-eye magnetic polish &amp; French line art.</p>
+            <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+              <span class="font-label-caps text-[11px] text-primary font-bold">3D &amp; CHROME ART</span>
+              <span class="material-symbols-outlined text-champagne-gold group-hover:translate-x-2 transition-transform text-sm">arrow_forward</span>
+            </div>
+          </div>
+
+          <!-- Skill Card 6 -->
+          <div class="bg-white p-8 rounded-lg border-t-2 border-champagne-gold/60 hover:shadow-xl transition-all group">
+            <span class="material-symbols-outlined text-primary text-4xl mb-5 block">health_and_safety</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-3">Nail Hygiene &amp; Client Care</h3>
+            <p class="font-body-md text-sm text-on-surface-variant mb-6">Strict tool sanitization, UV sterilization protocols, nail health consultation &amp; client care.</p>
+            <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+              <span class="font-label-caps text-[11px] text-primary font-bold">SALON SAFETY</span>
+              <span class="material-symbols-outlined text-champagne-gold group-hover:translate-x-2 transition-transform text-sm">arrow_forward</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certification Section WITH GOOGLE DRIVE LINK -->
+    <section class="py-section-padding px-margin-mobile md:px-section-padding max-w-container-max mx-auto text-center" id="certifications">
+      <div class="max-w-3xl mx-auto glass-card p-12 md:p-16 rounded-xl relative overflow-hidden shadow-lg border border-champagne-gold/30">
+        <div class="absolute top-0 right-0 p-8 opacity-10">
+          <span class="material-symbols-outlined text-9xl">workspace_premium</span>
+        </div>
+
+        <span class="font-label-caps text-label-caps text-champagne-gold mb-4 block uppercase tracking-widest">Global Excellence</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Certified Nail Technician</h2>
+        
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl mx-auto">
+          Accredited and certified in advanced nail artistry, tool hygiene protocols, acrylic extensions, and gel sculpting techniques.
+        </p>
+
+        <div class="flex flex-col items-center gap-4">
+          <!-- VIEW CERTIFICATE DIRECT LINK -->
+          <a class="inline-flex items-center gap-3 text-primary font-label-caps text-label-caps border-b border-primary pb-1 hover:text-champagne-gold hover:border-champagne-gold transition-all group font-bold" href="https://drive.google.com/file/d/1pMLQWCXKKBmL10rDfS4jKEd_LDWl35sY/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <span>VIEW CERTIFICATE</span>
+            <span class="material-symbols-outlined text-sm group-hover:-translate-y-1 transition-transform">open_in_new</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-section-padding px-margin-mobile md:px-section-padding bg-surface-container-high" id="contact">
+      <div class="max-w-container-max mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-24">
+          <div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface mb-8">Begin Your Journey</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-12">
+              For salon hiring opportunities, client bookings, or editorial requests, please connect via phone, email, or message portal.
+            </p>
+
+            <div class="space-y-8">
+              <a href="tel:8130611239" class="flex items-start gap-6 group">
+                <span class="material-symbols-outlined text-primary text-2xl">call</span>
+                <div>
+                  <h4 class="font-label-caps text-label-caps text-on-surface">PHONE CONTACT</h4>
+                  <p class="font-body-md text-body-md text-on-surface-variant font-bold">+91 8130611239</p>
+                </div>
+              </a>
+
+              <a href="mailto:rubypathak704@gmail.com" class="flex items-start gap-6 group">
+                <span class="material-symbols-outlined text-primary text-2xl">mail</span>
+                <div>
+                  <h4 class="font-label-caps text-label-caps text-on-surface">EMAIL ADDRESS</h4>
+                  <p class="font-body-md text-body-md text-on-surface-variant font-bold">rubypathak704@gmail.com</p>
+                </div>
+              </a>
+
+              <div class="flex items-start gap-6">
+                <span class="material-symbols-outlined text-primary text-2xl">location_on</span>
+                <div>
+                  <h4 class="font-label-caps text-label-caps text-on-surface">BASE LOCATION</h4>
+                  <p class="font-body-md text-body-md text-on-surface-variant font-bold">Faridabad, Haryana, India</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <form id="contact-form" class="space-y-8 bg-white p-10 rounded-lg shadow-sm">
+            <div class="relative">
+              <input class="w-full bg-transparent border-0 border-b border-lavender-grey focus:ring-0 focus:border-primary transition-all py-4 text-sm font-medium" id="name" placeholder="Full Name / Salon Name" type="text" required/>
+            </div>
+            <div class="relative">
+              <input class="w-full bg-transparent border-0 border-b border-lavender-grey focus:ring-0 focus:border-primary transition-all py-4 text-sm font-medium" id="email" placeholder="Phone or Email" type="text" required/>
+            </div>
+            <div class="relative">
+              <textarea class="w-full bg-transparent border-0 border-b border-lavender-grey focus:ring-0 focus:border-primary transition-all py-4 text-sm font-medium" id="message" placeholder="Your Inquiry or Job Offer Details..." rows="4" required></textarea>
+            </div>
+            <button class="w-full bg-primary text-on-primary py-4 rounded-lg font-label-caps text-label-caps hover:bg-primary/90 transition-all shadow-md flex items-center justify-center gap-2" type="submit">
+              <span class="material-symbols-outlined text-sm">send</span>
+              <span>Send Inquiry via WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-lowest border-t border-champagne-gold/10 w-full py-12">
+    <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-section-padding gap-gutter max-w-container-max mx-auto">
+      <div class="font-headline-md text-headline-md text-on-surface">ARTISAN ATELIER — RUBY PATHAK</div>
+      <div class="flex flex-wrap justify-center gap-8">
+        <a class="font-body-md text-body-md text-on-secondary-fixed-variant hover:text-rose-gold transition-colors duration-200" href="tel:8130611239">Phone: 8130611239</a>
+        <a class="font-body-md text-body-md text-on-secondary-fixed-variant hover:text-rose-gold transition-colors duration-200" href="https://drive.google.com/file/d/1pMLQWCXKKBmL10rDfS4jKEd_LDWl35sY/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Certificate Link</a>
+        <a class="font-body-md text-body-md text-on-secondary-fixed-variant hover:text-rose-gold transition-colors duration-200" href="https://wa.me/918130611239" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+      <div class="font-body-md text-body-md text-on-secondary-fixed-variant opacity-80">
+        © 2026 Ruby Pathak Nail Artist Studio. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[100] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="lightbox-overlay" class="absolute inset-0 bg-primary/90 backdrop-blur-xl cursor-pointer" onclick="closeLightbox()"></div>
+    <div class="relative z-10 max-w-4xl max-h-[90vh] p-4 flex flex-col items-center">
+      <button onclick="closeLightbox()" class="absolute -top-12 right-0 text-white hover:text-champagne-gold transition-colors p-2">
+        <span class="material-symbols-outlined text-3xl">close</span>
+      </button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] max-w-full object-contain rounded-xl shadow-2xl border border-white/20"/>
+      <p id="lightbox-caption" class="mt-4 text-white font-serif italic text-lg text-center"></p>
+    </div>
+  </div>
+
+  <script>
+    // Navigation Scroll Bar Effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('py-4');
+        nav.classList.remove('py-6');
+      } else {
+        nav.classList.add('py-6');
+        nav.classList.remove('py-4');
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDropdown = document.getElementById('mobile-dropdown');
+    if (mobileBtn && mobileDropdown) {
+      mobileBtn.addEventListener('click', () => {
+        mobileDropdown.classList.toggle('hidden');
+      });
+    }
+
+    // Lightbox Modal Functions
+    function openLightbox(src, title) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      const caption = document.getElementById('lightbox-caption');
+      if (modal && img) {
+        img.src = src;
+        img.alt = title || '';
+        if (caption) caption.textContent = title || '';
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal) {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Google Apps Script & WhatsApp Form Submission Handler
+    const contactForm = document.getElementById('contact-form');
+    const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypsZ2Q0ww1u6h2rT-DI8VL3MhlCBRxID6qaMv9Id5c-EdyMOjTssKvMuyxHf52wY_2fA/exec";
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalBtnHTML = submitBtn ? submitBtn.innerHTML : 'Send Inquiry';
+        
+        const name = document.getElementById('name')?.value || '';
+        const contact = document.getElementById('email')?.value || '';
+        const message = document.getElementById('message')?.value || '';
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">sync</span> <span>Submitting...</span>`;
+        }
+
+        try {
+          // Prepare FormData for Google Apps Script
+          const formData = new FormData();
+          formData.append('name', name);
+          formData.append('email', contact);
+          formData.append('contact', contact);
+          formData.append('message', message);
+          formData.append('timestamp', new Date().toISOString());
+
+          // Submit to Google Apps Script Exec URL
+          await fetch(APP_SCRIPT_URL, {
+            method: 'POST',
+            body: formData,
+            mode: 'no-cors'
+          });
+
+          // Show Success Feedback Notification
+          let statusMsg = document.getElementById('form-status-msg');
+          if (!statusMsg) {
+            statusMsg = document.createElement('div');
+            statusMsg.id = 'form-status-msg';
+            statusMsg.className = 'mt-4 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800 text-sm font-medium text-center';
+            contactForm.appendChild(statusMsg);
+          }
+          statusMsg.innerHTML = `✨ Thank you, ${name}! Your inquiry has been successfully submitted to Ruby Pathak.`;
+          statusMsg.classList.remove('hidden');
+
+          // Open WhatsApp in a new tab as dual confirmation
+          const waText = `Hi Ruby,\n\nName: ${name}\nContact: ${contact}\nMessage: ${message}`;
+          window.open(`https://wa.me/918130611239?text=${encodeURIComponent(waText)}`, '_blank');
+
+          contactForm.reset();
+        } catch (err) {
+          console.error("Submission error:", err);
+          alert("Thank you! Your inquiry is submitted.");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHTML;
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
